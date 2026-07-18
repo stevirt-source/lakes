@@ -1,0 +1,35 @@
+{
+  "Steve": {
+    "wins": 7,
+    "second": 4,
+    "third": 5,
+    "gamesPlayed": 16,
+    "points": 52
+  },
+  "Dave": {
+    "wins": 4,
+    "second": 9,
+    "third": 3,
+    "gamesPlayed": 16,
+    "points": 50
+  },
+  "Russ": {
+    "wins": 5,
+    "second": 4,
+    "third": 7,
+    "gamesPlayed": 16,
+    "points": 44
+  },
+  "stern": {
+    "wins": 2,
+    "second": 0,
+    "third": 1,
+    "gamesPlayed": 3
+  },
+  "test": {
+    "wins": 1,
+    "second": 0,
+    "third": 2,
+    "gamesPlayed": 3
+  }
+}

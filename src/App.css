@@ -1,0 +1,980 @@
+body {
+  margin:0;
+  background-image:url("/wood-background.jpg");
+  background-repeat:repeat;
+  background-size:700px auto;
+  background-attachment:fixed;
+  background-color:#6d4932;
+}
+
+.app {
+  width: 100%;          /* full width so there are no side margins creating vertical lines */
+  max-width: none;
+  margin: 0;
+  padding: 20px 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  box-sizing: border-box;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+header h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+}
+
+.status {
+  color: #555;
+  font-size: 14px;
+  min-height: 20px;
+}
+
+.game-layout {
+  display: flex;
+  gap: 18px;   /* slightly more air between the three columns now that sidebars are wider */
+  align-items: flex-start;
+}
+
+.left-sidebar {
+  width: 310px;   /* quite a bit wider — generous certificate-style stock rows with lots of breathing room */
+  flex-shrink: 0;
+  padding-top: 100px;   /* shift Stock Portfolio content + all windows down 100px (board + ACQUIRE stay at top) */
+  padding-left: 12px;   /* grey strip so the light cards don't create a hard vertical line at the absolute left edge */
+  padding-right: 14px;
+  min-height: 400px;
+  box-sizing: border-box;
+  background: transparent;   /* remove the lines */
+  border: none;
+}
+
+.stock-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stock-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 6px 8px 6px 4px;      /* breathing room now that width is locked; Buy stays fully inside the certificate-style row */
+  border-radius: 4px;
+  font-size: 14px;
+  border: 1px solid #c9c4b5;    /* parchment-style outer border */
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,.80),
+    inset 0 -2px 3px rgba(0,0,0,.08),
+    0 8px 18px rgba(0,0,0,.25);  /* subtle inner highlight + soft lift for certificate feel */
+  gap: 8px;
+  box-sizing: border-box;
+  width: 100%;
+  background-color: #f8f4e8;    /* warm paper/parchment background (consistent with board tiles) */
+}
+
+.stock-name {
+  font-weight: 700;
+  min-width: 78px;
+  text-align: left;
+  flex-shrink: 0;
+  letter-spacing: 0.3px;
+  font-size: 14px;
+}
+
+.stock-numbers {
+  font-size: 11px;
+  line-height: 1.15;
+  white-space: nowrap;
+  color: #444;
+  flex-shrink: 0;
+  background: rgba(255,255,255,0.6);
+  padding: 1px 5px;
+  border-radius: 2px;
+  border: 1px solid #d4d0c3;
+}
+
+.stock-action {
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  margin-left: auto;
+  white-space: nowrap;
+  gap: 4px;
+}
+
+.stock-action button {
+  padding: 3px 9px;
+  font-size: 11px;
+  cursor: pointer;
+  border-radius: 3px;
+  border: 1px solid #222;
+  line-height: 1;
+  min-width: 36px;
+  font-weight: 600;
+  background: #fff;
+  box-shadow: 0 1px 1px rgba(0,0,0,0.1);
+}
+
+.main-area {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  flex: 1;
+}
+
+.sidebar {
+  width: 320px;
+  flex-shrink: 0;
+  padding-top: 100px;   /* shift Available Chains + Game Log content down 100px uniformly (board + ACQUIRE stay at top) */
+  padding-left: 12px;   /* grey strip on the side nearest the board so the light windows don't create a hard vertical line against the board */
+  padding-right: 12px;
+  min-height: 400px;
+  box-sizing: border-box;
+  background: transparent;   /* removes the line */
+  border: none;
+}
+
+.sidebar-placeholder {
+  color: #888;
+  font-size: 14px;
+  padding-top: 8px;
+}
+
+/* Section titles on both sidebars — written directly on the grey background */
+.left-sidebar h4,
+.sidebar h4 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #333;
+  margin: 0 0 6px 0;
+  letter-spacing: 0.2px;
+}
+
+/* Right sidebar sections are light "windows" on the grey background, matching stock cards */
+.sidebar-section {
+  background:
+    linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,0)),
+    #f7f1e3;
+  border:2px solid #8d7b60;
+  border-radius:8px;
+  padding:14px;
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,.8),
+    inset 0 -2px 4px rgba(0,0,0,.08),
+    0 6px 14px rgba(0,0,0,.28);
+  margin-bottom: 6px;
+}
+
+.game-log-card {
+  background: #f8f4e8;
+  border: 1px solid #c9c4b5;
+  border-radius: 6px;
+  padding: 8px 10px;
+  box-shadow: inset 0 -1px 0 #fff, inset 1px 0 0 #fff, inset 0 1px 0 #fff, 0 1px 2px rgba(0,0,0,0.06);
+  min-height: 310px;   /* reduced ~4 lines (was 370px) so log takes less room on right sidebar */
+}
+
+.chain-list {
+  list-style: none;
+  padding: 0;
+  margin: 6px 0 0;
+  font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+.chain-list-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 8px;   /* tighter horizontal padding so the dark border + bg never crosses the sidebar's left vertical line or right edge */
+  border-radius: 6px;
+  font-weight: 600;
+  border: 2px solid #111;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.35), 0 1px 2px rgba(0,0,0,0.25);  /* certificate-style inner highlight + stronger lift */
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+}
+
+.chain-name {
+  flex: 1;
+}
+
+.chain-size-value {
+  font-weight: 700;
+  min-width: 28px;
+  text-align: right;
+  background: rgba(255,255,255,0.25);
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Game Log */
+.game-log {
+  background: #f8f4e8;
+  border: 1px solid #c9c4b5;
+  border-radius: 4px;
+  padding: 6px 8px;
+  height: 296px;   /* 4 lines less (~64px less at ~16px/line) so Game Log takes less room */
+  overflow-y: auto;
+  font-size: 14px;
+  line-height: 1.35;
+  box-sizing: border-box;
+  width: 100%;
+  color: #111;
+  max-width: 100%;
+}
+
+/* ============================================
+   PLAYERS AT THE TABLE (top-down view)
+   Shown below Game Log. Will become the real
+   multiplayer seat view.
+   ============================================ */
+.players-table {
+  background: #d1d5db;
+  border: 1px solid #9ca3af;
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin-top: 12px;
+}
+
+/* Lobby-specific interactive styles */
+.lobby-container {
+  background: #f8f4e8;
+  border: 3px solid #222;
+  border-radius: 10px;
+  padding: 16px;
+  margin: 12px 0;
+}
+
+.lobby-seat {
+  cursor: pointer;
+  user-select: none;
+}
+
+.lobby-seat:hover {
+  background: #e8dcc8;
+  border-color: #222;
+  transform: scale(1.05);
+}
+
+.lobby-seat.occupied {
+  cursor: not-allowed;
+  opacity: 0.85;
+}
+
+.lobby-seat.my-seat {
+  border-color: #166534;
+  box-shadow: 0 0 0 3px #4ade80;
+  background: #dcfce7;
+}
+
+.lobby-controls {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.players-table-header {
+  font-size: 13px;
+  font-weight: 700;
+  color: #374151;
+  text-align: center;
+  margin-bottom: 6px;
+  letter-spacing: 0.5px;
+}
+
+.players-table-visual {
+  position: relative;
+  width: 240px;                  /* 50% bigger as requested */
+  height: 240px;
+  margin: 0 auto;                /* center the round table */
+  background: #3f2a1d;           /* dark wood table */
+  border: 4px solid #2c2118;
+  border-radius: 50%;            /* perfectly round table */
+  box-shadow: inset 0 0 25px rgba(0,0,0,0.6), 0 3px 6px rgba(0,0,0,0.3);
+}
+
+.player-seat {
+  position: absolute;
+  width: 96px;
+  height: 57px;
+  background: #f8f4e8;
+  border: 3px solid #4b5563;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: #1f2937;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  padding: 0 4px;
+  transition: all 0.2s ease;
+}
+
+/* Lobby bubbles - half size as requested, text and table stay big */
+.lobby-seat {
+  width: 48px !important;
+  height: 28px !important;
+  font-size: 10px !important;
+  border-width: 2px;
+}
+
+/* Start Game button hover */
+.start-game-btn:hover {
+  background: #15803d !important;
+  transform: translateY(-1px);
+}
+
+.player-seat.current-turn {
+  border-color: #16a34a;
+  box-shadow: 0 0 0 3px #4ade80, 0 2px 6px rgba(0,0,0,0.3);
+  background: #dcfce7;
+  font-weight: 800;
+  color: #166534;
+}
+
+.player-seat.empty {
+  background: #e5e7eb;
+  border-color: #6b7280;
+  color: #6b7280;
+  font-style: italic;
+  font-weight: 500;
+}
+
+.seat-label {
+  font-size: 9px;
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #374151;
+  color: white;
+  padding: 0 4px;
+  border-radius: 2px;
+  line-height: 1;
+  font-weight: 600;
+}
+
+.safe-badge {
+  background: #22c55e;
+  color: white;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 0 4px;
+  border-radius: 3px;
+  line-height: 1.1;
+  align-self: center;
+}
+
+/* Board */
+.board-wrapper {
+  border:3px solid #1f1f1f;
+  background:#2b2b2b;
+  padding:10px;
+  border-radius:10px;
+  width:fit-content;
+  margin:0 auto;
+  box-shadow:
+    0 14px 28px rgba(0,0,0,.45),
+    0 5px 8px rgba(0,0,0,.35),
+    inset 0 1px 0 rgba(255,255,255,.15);
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(12, 42px);
+  grid-auto-rows: 42px;                     /* ensure consistent row height */
+  gap: 3px;                                 /* 3px gap between all tiles */
+  background: #222;                         /* darker background so gaps are visible */
+  padding: 4px;
+  border-radius: 6px;
+}
+
+.board-cell {
+  width: 42px;
+  height: 42px;
+  background: #f8f4e8;
+  border: none;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 600;
+  color: #333;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.1s, background-color 0.1s;
+  position: relative;
+}
+
+.board-cell:hover {
+  background: #e8e0c8;
+  transform: scale(1.08);
+  z-index: 2;
+}
+
+.board-cell.occupied {
+  color: white;
+  font-weight: 700;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+  font-size: 14px;
+  /* Use inset shadow instead of border so the content area stays full 42x42 for consistent centering */
+  box-shadow: inset 0 0 0 2px #111, inset 0 0 0 3px #f8f4e8;
+}
+
+.board-cell.unconnected {
+  background: #222;
+  color: white;
+  border: 1px solid #555;
+  font-weight: 600;
+}
+
+.board-cell.legal {
+  box-shadow: 0 0 0 3px #4ade80 inset;
+  background: #e8f5e9;
+  cursor: pointer;
+}
+
+.board-cell.legal:hover {
+  background: #c8e6c9;
+  transform: scale(1.1);
+}
+
+.board-cell.safe-chain {
+  /* 2-toned grey outline for safe chains */
+  box-shadow: 
+    0 0 0 2px #d1d5db,   /* light grey inner */
+    0 0 0 5px #4b5563;   /* dark grey outer */
+}
+
+/* Temporary bright glow when a chain just became safe (plays with chain-safe.mp3) */
+.board-cell.safe-glow {
+  animation: chainSafeGlow 1.5s ease-out forwards;
+  /* Bright golden glow that works over the hotel color */
+  box-shadow: 
+    0 0 0 3px #fde047,
+    0 0 8px 4px #facc15,
+    0 0 16px 8px rgba(250, 204, 21, 0.6);
+  z-index: 2; /* sit above neighboring tiles a bit */
+}
+
+@keyframes chainSafeGlow {
+  0% {
+    box-shadow: 
+      0 0 0 2px #fef08c,
+      0 0 14px 7px #fde047,
+      0 0 28px 14px rgba(250, 204, 21, 0.85);
+    transform: scale(1.03);
+  }
+  40% {
+    box-shadow: 
+      0 0 0 4px #fde047,
+      0 0 22px 11px #facc15,
+      0 0 36px 18px rgba(250, 204, 21, 0.7);
+    transform: scale(1.01);
+  }
+  100% {
+    box-shadow: 
+      0 0 0 3px #fde047,
+      0 0 8px 4px #facc15,
+      0 0 16px 8px rgba(250, 204, 21, 0.5);
+    transform: scale(1);
+  }
+}
+
+/* Shiny pulsing spotlight on whichever chain is currently paying out during liquidation */
+.board-cell.liquidating-glow {
+  animation: liquidatingShine 1.3s ease-in-out infinite;
+  z-index: 3;
+}
+
+@keyframes liquidatingShine {
+  0%, 100% {
+    box-shadow:
+      0 0 0 2px #fff,
+      0 0 10px 3px rgba(255, 255, 255, 0.85),
+      0 0 22px 9px rgba(250, 204, 21, 0.55);
+    filter: brightness(1.12) saturate(1.35);
+    transform: scale(1.03);
+  }
+  50% {
+    box-shadow:
+      0 0 0 3px #fde047,
+      0 0 20px 8px rgba(250, 204, 21, 0.95),
+      0 0 38px 18px rgba(250, 204, 21, 0.4);
+    filter: brightness(1.35) saturate(1.6);
+    transform: scale(1.07);
+  }
+}
+
+/* The tile that caused the current merger — bright pulsing glow so it's obvious against the
+   black merger tile and the colored chains around it. Applied on every player's screen. */
+.board-cell.merger-cause-glow {
+  animation: mergerCausePulse 1.1s ease-in-out infinite;
+  z-index: 4;
+  position: relative;
+}
+
+@keyframes mergerCausePulse {
+  0%, 100% {
+    box-shadow:
+      0 0 0 2px #ffffff,
+      0 0 12px 4px rgba(255, 255, 255, 0.9),
+      0 0 24px 10px rgba(96, 165, 250, 0.75);
+    transform: scale(1.05);
+  }
+  50% {
+    box-shadow:
+      0 0 0 3px #bae6fd,
+      0 0 22px 9px rgba(147, 197, 253, 1),
+      0 0 40px 18px rgba(59, 130, 246, 0.6);
+    transform: scale(1.1);
+  }
+}
+
+.board-cell.locked {
+  opacity: 0.6;
+  filter: grayscale(0.3);
+}
+
+/* The tile that triggered a merger stays visually "unresolved" (black) until the full stock resolution is finished */
+.board-cell.pending-merger-tile {
+  box-shadow: 
+    0 0 0 3px #f59e0b inset,
+    0 0 0 6px #111 inset;
+  position: relative;
+}
+.board-cell.pending-merger-tile::after {
+  content: "MERGER";
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 7px;
+  font-weight: 900;
+  color: #f59e0b;
+  text-shadow: 0 0 2px black;
+  pointer-events: none;
+  letter-spacing: 0.5px;
+}
+
+/* Light preview highlights for all possible spots from any hand tile (before selecting one) */
+.board-cell.preview {
+  box-shadow: 0 0 0 2px #86efac inset;
+  background: #dcfce7;
+}
+
+/* Basic Stock Buying Panel */
+.buy-panel {
+  background: #f9f6eb;
+  border: 2px solid #8b5a2b;
+  border-radius: 8px;
+  padding: 16px;
+  margin-top: 12px;
+}
+
+.buy-panel h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+/* Chain size number displayed on colored tiles */
+.chain-size {
+  position: absolute;
+  font-size: 10px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+  top: 1px;
+  right: 2px;
+  line-height: 1;
+}
+
+/* Make sure the cell is positioned relatively so the size can be absolute */
+.board-cell {
+  position: relative;
+}
+
+/* Ensure the tile label stays perfectly centered regardless of the size badge */
+.cell-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  line-height: 1;
+}
+
+/* Founding Panel */
+.founding-panel {
+  background: #f9f6eb;
+  border: 3px solid #222;
+  border-radius: 8px;
+  padding: 16px;
+  text-align: center;
+}
+
+.founding-panel.merger-panel {
+  background: #fff3cd;
+  border-color: #b45309;
+}
+
+.founding-panel h3 {
+  margin: 0 0 12px;
+}
+
+.hotel-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.hotel-choices.vertical {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+
+.hotel-choice{
+    /* background:none !important;  allow inline HOTEL_COLORS to show */
+    /* background-image:none !important; */
+
+    width:100%;
+    text-align:left;
+    padding:12px 16px;
+    font-size:17px;
+    font-weight:700;
+    color:white;
+
+    border:2px solid rgba(0,0,0,.45);
+    border-radius:8px;
+
+    cursor:pointer;
+    position:relative;
+    overflow:hidden;
+
+    text-shadow:0 1px 2px rgba(0,0,0,.45);
+
+    box-shadow:
+      inset 0 1px rgba(255,255,255,.40),
+      inset 0 -2px rgba(0,0,0,.18),
+      0 4px 8px rgba(0,0,0,.30);
+
+    transition:transform .12s, filter .12s, box-shadow .12s;
+   }
+	.hotel-choice:hover {
+  	transform: translateY(-2px);
+  	filter: brightness(1.08);
+	}
+
+
+.hotel-choice::before{
+    content:"";
+    position:absolute;
+    left:0;
+    right:0;
+    top:0;
+    height:45%;
+    background:linear-gradient(
+        rgba(255,255,255,.40),
+        rgba(255,255,255,.08),
+        rgba(255,255,255,0)
+    );
+    pointer-events:none;
+}
+
+.hotel-choice::after{
+    content:"";
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:0;
+    height:38%;
+    background:linear-gradient(
+        rgba(0,0,0,0),
+        rgba(0,0,0,.10),
+        rgba(0,0,0,.18)
+    );
+    pointer-events:none;
+}
+
+.hotel-choices.vertical .hotel-choice{
+    width:100%;
+}
+
+.hotel-choice:hover{
+    transform:translateY(-2px);
+    filter:brightness(1.08);
+}
+
+
+.founding-panel .cancel {
+  background: #eee;
+  border: 1px solid #888;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Hand */
+.hand-section {
+  background: #f9f6eb;
+  border: 2px solid #c9c4b5;
+  border-radius: 8px;
+  padding: 26px 16px;
+}
+
+.hand-section h3 {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+
+.hand {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.hand-tile {
+  width: 42px;
+  height: 42px;
+  background: #f8f4e8;           /* same light parchment as board tiles */
+  border: 2px solid #222;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.1s;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+
+.hand-tile:hover {
+  background: #e8e0c8;
+}
+
+.hand-tile.selected {
+  background: #dbeafe;           /* light blue highlight */
+  border-color: #1e40af;
+  transform: translateY(-3px);
+  box-shadow: 0 3px 6px rgba(0,0,0,0.3);
+}
+
+.hand-tile.unplayable {
+  background: #fee2e2;
+  border-color: #b91c1c;
+  color: #991b1b;
+  border-style: dashed;
+}
+
+.hand-tile.disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  /* pointer-events removed so hover preview (green legal outlines on board) still works even when not your turn;
+     actual selection/placement is still blocked in JS by selectTile guard */
+}
+
+.empty-hand {
+  color: #888;
+  font-style: italic;
+}
+
+.hand-hint {
+  margin-top: 12px;
+  font-size: 13px;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.7);
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.controls button {
+  padding: 10px 18px;
+  font-size: 14px;
+  cursor: pointer;
+  border-radius: 6px;
+  border: 1px solid #888;
+  background: white;
+}
+
+.controls button:hover {
+  background: #f0f0f0;
+}
+
+footer {
+  margin-top: 30px;
+  text-align: center;
+  color: #888;
+  font-size: 12px;
+}
+
+/* ===== Deluxe Edition Enhancements ===== */
+
+button{
+  background:linear-gradient(#f8f8f8,#d6d6d6);
+  border:1px solid #555;
+  border-radius:6px;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.9),
+    0 2px 4px rgba(0,0,0,.25);
+  font-weight:700;
+  transition:all .12s ease;
+}
+button:hover{
+  filter:brightness(1.05);
+  transform:translateY(-1px);
+}
+button:active{
+  transform:translateY(1px);
+  box-shadow:inset 0 2px 4px rgba(0,0,0,.3);
+}
+
+.left-sidebar h4,
+.sidebar h4,
+.hand-section h3,
+.buy-panel h3,
+.founding-panel h3{
+  font-family: Cambria, Georgia, "Palatino Linotype", serif;
+  letter-spacing:.4px;
+}
+
+.board-cell{
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.85),
+    0 1px 2px rgba(0,0,0,.25);
+  border-radius:2px;
+}
+
+.board-cell.occupied{
+  background-image:
+    linear-gradient(rgba(255,255,255,.22),rgba(255,255,255,0));
+}
+
+
+/* =========================================================
+   ACQUIRE DELUXE THEME ADDITIONS
+   ========================================================= */
+
+:root{
+ --paper:#f7f1e3;
+}
+
+.stock-row,
+.sidebar-section,
+.game-log-card,
+.hand-section,
+.buy-panel,
+.founding-panel{
+ background:
+   linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,0)),
+   var(--paper);
+ border:2px solid #8d7b60;
+ border-radius:10px;
+ box-shadow:
+   inset 0 2px 0 rgba(255,255,255,.85),
+   inset 0 -2px 5px rgba(0,0,0,.08),
+   0 8px 18px rgba(0,0,0,.28);
+}
+
+.left-sidebar h4,
+.sidebar h4,
+.buy-panel h3,
+.hand-section h3,
+.founding-panel h3{
+ font-family:Cambria,Georgia,"Palatino Linotype",serif;
+ letter-spacing:.5px;
+ color:#2b2218;
+ text-shadow:0 1px 0 rgba(255,255,255,.5);
+}
+
+.hotel-choice{
+ color:white;
+ border:2px solid #222;
+ border-radius:8px;
+ font-weight:700;
+ box-shadow:
+   inset 0 1px 0 rgba(255,255,255,.35),
+   inset 0 -2px 2px rgba(0,0,0,.15),
+   0 3px 7px rgba(0,0,0,.35);
+ transition:.15s;
+}
+
+.hotel-choice:hover{
+ transform:translateY(-2px);
+ filter:brightness(1.08);
+}
+
+.hotel-choice.tower{background:linear-gradient(#ffe66a,#ffd437 40%,#dca300);}
+.hotel-choice.luxor{background:linear-gradient(#ff6a58,#f03f30 40%,#b71d14);}
+.hotel-choice.american{background:linear-gradient(#6db8ff,#3186ea 40%,#0b56bf);}
+.hotel-choice.festival{background:linear-gradient(#62df68,#34bd45 40%,#147d28);}
+.hotel-choice.worldwide{background:linear-gradient(#b97a43,#905623 40%,#603612);}
+.hotel-choice.imperial{background:linear-gradient(#ff7ed1,#eb409f 40%,#b01469);}
+.hotel-choice.continental{background:linear-gradient(#4fe1dc,#15b6b0 40%,#0a7470);}
+
+/* fallback if JS doesn't add hotel classes */
+.hotel-choice[data-chain="Tower"]{background:linear-gradient(#ffe66a,#ffd437 40%,#dca300);}
+.hotel-choice[data-chain="Luxor"]{background:linear-gradient(#ff6a58,#f03f30 40%,#b71d14);}
+.hotel-choice[data-chain="American"]{background:linear-gradient(#6db8ff,#3186ea 40%,#0b56bf);}
+.hotel-choice[data-chain="Festival"]{background:linear-gradient(#62df68,#34bd45 40%,#147d28);}
+.hotel-choice[data-chain="Worldwide"]{background:linear-gradient(#b97a43,#905623 40%,#603612);}
+.hotel-choice[data-chain="Imperial"]{background:linear-gradient(#ff7ed1,#eb409f 40%,#b01469);}
+.hotel-choice[data-chain="Continental"]{background:linear-gradient(#4fe1dc,#15b6b0 40%,#0a7470);}
+
+.chain-list-item{
+ color:white;
+ text-shadow:0 1px 2px rgba(0,0,0,.45);
+ box-shadow:
+   inset 0 1px rgba(255,255,255,.3),
+   0 3px 6px rgba(0,0,0,.3);
+}
+
+.board-wrapper{
+ box-shadow:
+   0 18px 40px rgba(0,0,0,.5),
+   0 6px 12px rgba(0,0,0,.35),
+   inset 0 1px rgba(255,255,255,.2);
+}
+
+button{
+  /* background moved to specific controls so hotel buttons keep their colors */
+}
+
+
+/* Deluxe hotel gradients */
+.hotel-tower{background:linear-gradient(to bottom,#fff08a,#ffd53a 35%,#d6a400);}
+.hotel-luxor{background:linear-gradient(to bottom,#ff867a,#ef4a39 35%,#b61f15);}
+.hotel-american{background:linear-gradient(to bottom,#78c7ff,#2f95e6 35%,#0b5cae);}
+.hotel-festival{background:linear-gradient(to bottom,#6ee08d,#2db05c 35%,#16763a);}
+.hotel-worldwide{background:linear-gradient(to bottom,#b97b47,#8a5525 35%,#5c3413);}
+.hotel-imperial{background:linear-gradient(to bottom,#ff9bd2,#ef5cad 35%,#b11f74);}
+.hotel-continental{background:linear-gradient(to bottom,#63ebe7,#17c2c0 35%,#0a7978);}
+
+
